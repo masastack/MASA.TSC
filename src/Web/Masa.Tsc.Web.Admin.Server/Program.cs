@@ -68,22 +68,8 @@ var redisOption = new RedisConfigurationOptions
 };
 BlazorRouteManager.InitRoute(Assembly.Load("Masa.Tsc.Web.Admin.Rcl"));
 
-#if DEBUG
-if (builder.Environment.EnvironmentName == "Development")
-{
-    //await builder.Services.AddMasaStackComponentsAsync(MasaStackProject.TSC, authHost: "https://auth-service-dev.masastack.com", mcHost: "https://mc-service-dev.masastack.com", pmHost: "https://pm-service-dev.masastack.com");
-    await builder.Services.AddMasaStackComponentsWithNormalAppAsync(MasaStackProject.TSC, "http://localhost:4317", serviceVersion: "local1.0", authHost: "https://auth-service-sec-staging.masastack.com", mcHost: "https://mc-service-sec-staging.masastack.com", pmHost: "https://pm-service-sec-staging.masastack.com");
-    builder.Services.AddTscHttpApiCaller("http://localhost:18010", authApiUrl: "https://auth-service-sec-staging.masastack.com").AddDccClient(redisOption);
-}
-else
-{
-    await builder.Services.AddMasaStackComponentsAsync(MasaStackProject.TSC);
-    builder.Services.AddTscHttpApiCaller("http://localhost:18010", masaStackConfig.GetAuthServiceDomain()).AddDccClient(redisOption);
-}
-#else
-    await builder.Services.AddMasaStackComponentsAsync(MasaStackProject.TSC);
-    builder.Services.AddTscHttpApiCaller(masaStackConfig.GetTscServiceDomain(),masaStackConfig.GetAuthServiceDomain()).AddDccClient(redisOption);
-#endif
+await builder.Services.AddMasaStackComponentsAsync(MasaStackProject.TSC);
+builder.Services.AddTscHttpApiCaller(masaStackConfig.GetTscServiceDomain(), masaStackConfig.GetAuthServiceDomain()).AddDccClient(redisOption);
 
 StaticWebAssetsLoader.UseStaticWebAssets(builder.Environment, builder.Configuration);
 
