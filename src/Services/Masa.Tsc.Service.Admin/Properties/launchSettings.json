@@ -29,9 +29,7 @@
         "DOMAIN_NAME": "masastack.com",
         "MASA_ENVIRONMENT": "Staging",
         "MASA_CLUSTER": "Default",
-        "MASA_NAMESPACE": "masastack",
-        "DCC_SECRET": "masastack.com",
-        "PROMETHEUS": "http://10.130.0.73:30090"
+        "MASA_NAMESPACE": "masastack"
       }
     },
     "IIS Express": {
